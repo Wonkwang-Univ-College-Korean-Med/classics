@@ -188,6 +188,13 @@
 * *(대체 접속 링크: [디렉터리 URL](https://wonkwang-univ-college-korean-med.github.io/classics/guoyi-dashi/))*
 * *(원본 생성: `국의대사경험방/scripts/extract_lines.py` → `build_guoyi.py --web`)*
 
+### 25. 침구학통사 (鍼灸學通史 / 针灸学通史)
+* **저자:** 마계흥(馬繼興)
+* **원출판:** 호남과학기술출판사(湖南科學技術出版社)
+* **설명:** 중국중의과학원 명예 수석연구원 마계흥 선생이 1940년부터 다섯 차례 개고를 거쳐 집대성한 세계 침구학 통사의 한국어 완역본. 제1부 「중국 침구학사」(제1편 침구 요법의 기원~제10편 신중국 성립 이후, 소수민족 침구학사 포함)와 제2부 「국외 침구학사」(제11편 일본·제12편 조선·제13편 세계 각국) 전 13편 80장(원서 873쪽)을 수록하며, 도판 129점·도표 90점·저자 고증 주석(◎)·옮긴이 역주·원서 쪽 표시·동명이서 부록을 포함.
+* **👉 [웹 전자책 바로 읽기 (클린 URL)](https://wonkwang-univ-college-korean-med.github.io/classics/zhenjiu-tongshi.html)**
+* *(대체 접속 링크: [디렉터리 URL](https://wonkwang-univ-college-korean-med.github.io/classics/zhenjiu-tongshi/))*
+
 ---
 
 ## ✨ 웹 전자책 공통 주요 기능
@@ -264,8 +271,9 @@
 | | `ocr_pages/` · `scripts/` | 쪽별 OCR 결과(568쪽)·OCR 배치·빌더 스크립트 |
 | **`국의대사경험방/`** | `국의대사경험방_RD인사이트.html` / `국의대사경험방_RD인사이트_전문.md` | 한국한의학연구원 『중국 국의대사 경험방 R&D 인사이트』 대화형 열람판·구조화 전문 마크다운 |
 | | `scripts/` | PDF 줄 추출(`lines.json`)·구조화 파서·빌더 |
+| **`침구학통사/`** | `침구학통사 - 2026년 12월 1일.html` | 마계흥 『침구학통사(鍼灸學通史)』 한국어 완역 전자책 원본 사본 |
 | **루트 웹 배포 인프라** | `index.html` | 도서관 통합 메인 포털 홈 |
-| | `[slug].html` / `[slug]/index.html` | 24개 도서 클린 URL 및 디렉터리 경로 전자책 웹 서비스 |
+| | `[slug].html` / `[slug]/index.html` | 25개 도서 클린 URL 및 디렉터리 경로 전자책 웹 서비스 |
 | | `images/` | 중국침구사도감 고해상도 유물 도판(`fig`, `figzoom`) 공통 자산 |
 | | `deploy_to_gdrive.py` / `.bat` | 로컬 작업공간 ➔ 구글 드라이브 동기화 배포 도구 |
 | | `README.md` | 도서관 종합 설명서 |
