@@ -48,6 +48,9 @@ IGNORE_EXTENSIONS = {
     ".bak"
 }
 
+# Google Drive 네이티브 문서 링크. 지우면 실제 문서가 휴지통으로 가므로 --prune에서 지우지 않는다(2026-12-23).
+GOOGLE_LINK_EXTENSIONS = {".gdoc", ".gsheet", ".gslides", ".gscript", ".gform", ".gdraw", ".gmap", ".gsite", ".gjam", ".gtable"}
+
 # Google Drive 정본 원칙(2026-10-26): Drive 쪽 파일이 로컬보다 새로우면(다른 PC나 Drive에서 고친 파일)
 # 덮어쓰지 않고 목록만 알린다. 로컬 판으로 바꾸려면 Drive 파일을 확인한 뒤 로컬 파일을 다시 저장하고 배포한다.
 NEWER_ON_DRIVE = []
@@ -151,6 +154,8 @@ def sync_to_gdrive(dry_run=False, prune=False):
             local_dir = os.path.join(LOCAL_REPO, rel_dir) if rel_dir != "." else LOCAL_REPO
 
             for f in files:
+                if os.path.splitext(f)[1].lower() in GOOGLE_LINK_EXTENSIONS:
+                    continue
                 ext = os.path.splitext(f)[1].lower()
                 if ext in IGNORE_EXTENSIONS or f.startswith("~$") or f.startswith("."):
                     continue
