@@ -52,7 +52,9 @@ def client():
             os.environ["ANTHROPIC_API_KEY"] = getpass.getpass("Anthropic API 키를 입력하세요(화면에 표시되지 않음): ").strip()
         else:
             sys.exit(msg + ' PowerShell에서 $env:ANTHROPIC_API_KEY="<키>" 로 설정한 뒤 다시 실행하세요.')
-    return anthropic.Anthropic()
+    # 워크스페이스에 묶이지 않은 조직 단위 키는 anthropic-workspace-id 헤더가 있어야 한다(없으면 400).
+    workspace_id = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
+    return anthropic.Anthropic(default_headers={"anthropic-workspace-id": workspace_id} if workspace_id else None)
 
 
 def page_images(doc, i):
