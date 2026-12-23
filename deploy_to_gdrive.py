@@ -89,6 +89,17 @@ def _same_content(src_file, dest_file, limit=50 * 1024 * 1024):
         return False
 
 
+def _drive_differs(src_file, dest_file):
+    """Drive 쪽이 더 새로울 때 실제 내용이 다른지 판단한다(2026-12-23).
+    줄바꿈(CRLF/LF)만 다르면 같은 내용으로 본다(상세지침 7-4). 큰 파일은 _same_content가 건너뛰므로 크기가 같으면 바이트로 비교한다."""
+    import filecmp
+    if _same_content(src_file, dest_file):
+        return False
+    if os.path.getsize(src_file) == os.path.getsize(dest_file):
+        return not filecmp.cmp(src_file, dest_file, shallow=False)
+    return True
+
+
 def sync_to_gdrive(dry_run=False, prune=False):
     print("=" * 60)
     print("  classics Local -> Google Drive Sync Deployment")
@@ -135,7 +146,7 @@ def sync_to_gdrive(dry_run=False, prune=False):
             else:
                 src_stat = os.stat(src_file)
                 dst_stat = os.stat(dest_file)
-                if dst_stat.st_mtime > src_stat.st_mtime + 2.0 and src_stat.st_size != dst_stat.st_size or dst_stat.st_mtime > src_stat.st_mtime + 2.0 and open(src_file, 'rb').read() != open(dest_file, 'rb').read():
+                if dst_stat.st_mtime > src_stat.st_mtime + 2.0 and _drive_differs(src_file, dest_file):
                     NEWER_ON_DRIVE.append(os.path.relpath(src_file, LOCAL_REPO))
                 elif (src_stat.st_size != dst_stat.st_size or abs(src_stat.st_mtime - dst_stat.st_mtime) > 1.0) and not _same_content(src_file, dest_file):
                     need_copy = True
